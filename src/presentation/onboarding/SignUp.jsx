@@ -24,42 +24,42 @@ export default function SignUp() {
   };
 
   return (
-    <div style={{ background: 'linear-gradient(135deg, #0A3B66 0%, #051F38 100%)', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', color: '#ffffff' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '16px', color: 'var(--text)' }}>
       
-      <button onClick={() => navigate(-1)} style={{ position: 'absolute', top: '24px', left: '24px', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '50%', width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#fff' }}>
+      <button onClick={() => navigate(-1)} style={{ position: 'absolute', top: '16px', left: '16px', background: 'var(--card-bg)', border: '1px solid var(--card-border)', borderRadius: '50%', width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--text)', boxShadow: 'var(--shadow-sm)' }}>
         <ArrowLeft size={20} />
       </button>
 
-      <div style={{ background: 'rgba(255, 255, 255, 0.05)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)', padding: '40px 24px', borderRadius: '32px', maxWidth: '400px', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 24px 48px rgba(0,0,0,0.4)' }}>
-        <img src="/Logo.png" alt="GhanaLingo Logo" style={{ width: '80px', height: '80px', objectFit: 'cover', marginBottom: '24px', borderRadius: '50%', border: '2px solid #D31D33' }} />
+      <div style={{ background: 'var(--card-bg)', backdropFilter: 'blur(24px)', border: '1px solid var(--card-border)', padding: '32px 24px', borderRadius: '32px', maxWidth: '400px', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: 'var(--shadow-md)' }}>
+        <img src="/Logo.png" alt="GhanaLingo Logo" style={{ width: '100px', height: '100px', objectFit: 'contain', marginBottom: '20px', filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.1))' }} />
         
-        <h2 style={{ fontSize: '2rem', fontWeight: '800', marginBottom: '8px', color: '#ffffff' }}>Join GhanaLingo</h2>
-        <p style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '32px', textAlign: 'center' }}>Create an account to track your progress.</p>
+        <h2 style={{ fontSize: '2rem', fontWeight: '800', marginBottom: '8px', color: 'var(--text)', textAlign: 'center' }}>Join GhanaLingo</h2>
+        <p style={{ color: 'var(--text-light)', marginBottom: '32px', textAlign: 'center', fontSize: '1rem' }}>Create an account to track your progress.</p>
 
         {error && (
-          <div style={{ background: 'rgba(211, 29, 51, 0.1)', border: '1px solid #D31D33', color: '#ffb3b3', padding: '12px', borderRadius: '12px', marginBottom: '24px', width: '100%', fontSize: '0.9rem', textAlign: 'center' }}>
+          <div style={{ background: 'rgba(211, 29, 51, 0.1)', border: '1px solid #D31D33', color: '#D31D33', padding: '12px', borderRadius: '12px', marginBottom: '24px', width: '100%', fontSize: '0.9rem', textAlign: 'center' }}>
             {error}
           </div>
         )}
 
         <form onSubmit={handleSignUp} style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ position: 'relative' }}>
-            <Mail size={20} color="rgba(255,255,255,0.5)" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
-            <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ width: '100%', padding: '16px 16px 16px 48px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '1rem', outline: 'none' }} />
+            <Mail size={20} color="var(--text-light)" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
+            <input type="email" placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ width: '100%', padding: '16px 16px 16px 48px', borderRadius: '16px', border: '1px solid var(--card-border)', background: 'var(--bg)', color: 'var(--text)', fontSize: '1rem', outline: 'none' }} />
           </div>
           
           <div style={{ position: 'relative' }}>
-            <Lock size={20} color="rgba(255,255,255,0.5)" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
-            <input type="password" placeholder="Password (min 6 chars)" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ width: '100%', padding: '16px 16px 16px 48px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '1rem', outline: 'none' }} />
+            <Lock size={20} color="var(--text-light)" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
+            <input type="password" placeholder="Password (min 6 chars)" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ width: '100%', padding: '16px 16px 16px 48px', borderRadius: '16px', border: '1px solid var(--card-border)', background: 'var(--bg)', color: 'var(--text)', fontSize: '1rem', outline: 'none' }} />
           </div>
 
-          <button type="submit" disabled={loading} className="hover-scale" style={{ background: '#D31D33', color: '#ffffff', border: 'none', padding: '16px', borderRadius: '16px', fontSize: '1.1rem', fontWeight: '700', cursor: 'pointer', marginTop: '16px', opacity: loading ? 0.7 : 1 }}>
+          <button type="submit" disabled={loading} className="hover-scale" style={{ background: 'var(--tertiary)', color: '#ffffff', border: 'none', padding: '16px', borderRadius: '16px', fontSize: '1.1rem', fontWeight: '700', cursor: 'pointer', marginTop: '16px', opacity: loading ? 0.7 : 1, boxShadow: 'var(--shadow-sm)' }}>
             {loading ? 'Creating Account...' : 'Sign Up'}
           </button>
         </form>
 
-        <p style={{ marginTop: '24px', color: 'rgba(255,255,255,0.7)', fontSize: '0.95rem' }}>
-          Already have an account? <span onClick={() => navigate('/login')} style={{ color: '#F4C118', fontWeight: '600', cursor: 'pointer' }}>Sign In</span>
+        <p style={{ marginTop: '28px', color: 'var(--text-light)', fontSize: '0.95rem' }}>
+          Already have an account? <span onClick={() => navigate('/login')} style={{ color: 'var(--primary)', fontWeight: '600', cursor: 'pointer' }}>Sign In</span>
         </p>
       </div>
     </div>

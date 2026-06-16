@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GhanLingo</string>
+    <string name="title_activity_main">GhanLingo</string>
+    <string name="package_name">com.ghanlingo.app</string>
+    <string name="custom_url_scheme">com.ghanlingo.app</string>
+</resources>
